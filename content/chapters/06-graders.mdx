@@ -39,9 +39,9 @@ The responses' qualities and lengths, the judge's bias coefficients (position <V
 
 **κ.** For a table of counts $n_{ij}$ (truth $i$, judge $j$) with total $n$: $p_o = \sum_i n_{ii}/n$ and $p_e = \sum_i (n_{i\cdot}/n)(n_{\cdot i}/n)$, the agreement expected if the two labelled independently with their own frequencies. Then $\kappa = (p_o - p_e)/(1 - p_e)$ (Cohen 1960). The engine checks it against statsmodels' `cohens_kappa`.
 
-**The swap test removes a position term exactly.** In the model above, swapping the order flips the sign of every difference except $\beta_{\text{pos}}$, so $P_{AB}(\text{A}) - P_{BA}(\text{A})$ is zero for a fair judge and grows with $\beta_{\text{pos}}$: averaged over pairs, the share of verdicts won by the first-shown answer is $\tfrac12\big[P_{AB}(\text{first}) + P_{BA}(\text{first})\big]$, which the tests compare with the simulation. The length and family terms are the same in both orders, so the swap cannot see them.
+**The swap test removes a position term exactly.** In the model above (the judge prefers the first-shown response with probability $\sigma(d/\tau)$, where $\sigma$ is the logistic function, $\tau$ the judge's noise and $d$ the quality difference $q_X - q_Y$ plus the bias terms $\beta_{\text{pos}}$, $\beta_{\text{len}}(\ell_X - \ell_Y)$ and $\beta_{\text{self}}(o_X - o_Y)$, with $\ell$ the length and $o$ the own-family indicator; $P_{AB}$ is the probability for the order A then B), swapping the order flips the sign of every difference except $\beta_{\text{pos}}$, so $P_{AB}(\text{A}) - P_{BA}(\text{A})$ is zero for a fair judge and grows with $\beta_{\text{pos}}$: averaged over pairs, the share of verdicts won by the first-shown answer is $\tfrac12\big[P_{AB}(\text{first}) + P_{BA}(\text{first})\big]$, which the tests compare with the simulation. The length and family terms are the same in both orders, so the swap cannot see them.
 
-**Correcting a pass/fail judge** (Rogan and Gladen 1978). From $p_{\text{obs}} = \pi\,\text{Se} + (1 - \pi)(1 - \text{Sp})$,
+**Correcting a pass/fail judge** (Rogan and Gladen 1978). From the judge's reported pass rate $p_{\text{obs}} = \pi\,\text{Se} + (1 - \pi)(1 - \text{Sp})$,
 
 $$\hat\pi = \frac{p_{\text{obs}} + \widehat{\text{Sp}} - 1}{\widehat{\text{Se}} + \widehat{\text{Sp}} - 1},$$
 

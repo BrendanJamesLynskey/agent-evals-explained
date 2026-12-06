@@ -18,7 +18,7 @@ At $k = 1$ they are the same number. Then they pull apart. In the animation (<V 
 
 <span id="ev-plugin-note" />
 
-Estimating pass@k from $n$ samples of a task has one trap. With $c$ of them passing, the tempting shortcut is $1 - (1 - c/n)^k$, as if $c/n$ were the task's true pass rate. It comes out **too low** on average (biased low). The estimators used here take all $n$ samples without that bias.
+Estimating pass@k from $n$ samples of a task (the scores average over the $T$ tasks) has one trap. With $c$ of them passing, the tempting shortcut is $1 - (1 - c/n)^k$, as if $c/n$ were the task's true pass rate. It comes out **too low** on average (biased low). The estimators used here take all $n$ samples without that bias.
 
 The tasks in the grid are sorted by how many of their ten samples pass. pass^k is carried by the tasks that **always** pass; pass@k by every task that **ever** passes. Raise the within-task correlation and runs on a task become more alike: pass@k grows more slowly (a task that fails tends to fail again) and pass^k decays more slowly.
 
@@ -40,7 +40,7 @@ $$\frac{\binom{n-c}{k}}{\binom{n}{k}} = \prod_{i=n-c+1}^{n}\left(1 - \frac{k}{i}
 
 The tempting shortcut, $1 - (1 - c/n)^k$, is **biased low**: $x \mapsto (1-x)^k$ is convex, so by Jensen's inequality $\mathbb{E}[(1 - \hat\mu)^k] \ge (1-\mu)^k$. The engine checks this on one task with $\mu$ = <V of="passk.bias.cfg.mu" fmt="num" />, $n$ = <V of="passk.bias.cfg.n" fmt="int" /> and $k$ = <V of="passk.bias.cfg.k" fmt="int" /> over <V of="passk.bias.cfg.reps" fmt="int" /> repeats: the unbiased estimator averages <V of="passk.bias.unbiased" fmt="f4" /> against a true <V of="passk.bias.true_at" fmt="f4" />, the plug-in <V of="passk.bias.plugin" fmt="f4" />. In the chart, the dashed plug-in curve sits under pass@k for every $k > 1$.
 
-When runs on a task are correlated, the per-task truth is a mixture. In the generator, every run copies the task's shared outcome $Z_t$ with probability $s = \sqrt\rho$, so given $Z_t$ the runs are independent and
+When runs on a task are correlated, the per-task truth is a mixture. In the generator, every run copies the task's shared outcome $Z_t$ (a pass or a fail, drawn once per task, with $\mu_t$ the task's pass rate) with probability $s = \sqrt\rho$, so given $Z_t$ the runs are independent and
 
 $$\text{pass}^k_t = \mu_t\,\big(s + (1-s)\mu_t\big)^k + (1-\mu_t)\,\big((1-s)\mu_t\big)^k .$$
 
