@@ -13,6 +13,10 @@ The animation is one task in the style of [SWE-bench](https://arxiv.org/abs/2310
 
 The three patches show what the grader can and cannot see. The right fix passes. A patch that breaks `sub()` while fixing `add()` fails a PASS_TO_PASS test, even though the agent said it had fixed the arithmetic. The overfit patch, `return a * b - 1`, gives $\text{add}(2, 3) = 5$ and nothing else right: the thorough hidden tests catch it, but with the **weak** tests (only the example from the issue) it is scored as <V of="verdict.overfit|weak" fmt="raw" />. A grader is only as good as its tests, and the agent's own report counts for nothing.
 
+<span id="ev-bias-note" />
+
+That matters for the score as a whole. A grader that wrongly passes some failed tasks (weak tests) makes every score too high, and that is a **bias**, not noise: the same error is in every run, so averaging over more tasks does not remove it, and the interval around the score only tightens around the wrong number.
+
 ## The benchmarks, from their papers
 
 | Benchmark                                                                              | What it measures                                                                    | Size                                                              | How it is graded                                                           | Known issues                                                                                                                                                                                                                                                                          |
@@ -106,7 +110,7 @@ const keep = [blocks[0]!, ...blocks.slice(1).filter((b) => b.startsWith(`def ${n
   ]}
   answer={1}
   q="A grader wrongly passes some failed tasks. Do more tasks fix the score?"
-  href="#ev-grader-bias"
+  href="#ev-bias-note"
   more="A biased grader"
 >
   No. The expected score becomes $p(1 - f_-) + (1 - p) f_+$: a bias, not
