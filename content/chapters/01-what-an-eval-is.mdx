@@ -17,6 +17,10 @@ The animation grades <V of="loopx.runs" fmt="int" /> runs one at a time: <V of="
 
 The band that treats **tasks** as the unit (dashed) hardly moves: <V of="loopx.round1.cluster_width" fmt="pct1" /> after one run of each task, <V of="loopx.round3.cluster_width" fmt="pct1" /> after three. The reason is that the runs on one task are not independent: a task that is easy for this agent passes again and again, and a hard one keeps failing. Running the same 40 tasks three times tells you a lot about those 40 tasks and little more about the next 40. The uncertainty that matters, how the agent would do on tasks like these, is dominated by **which tasks** you happened to pick.
 
+<span id="ev-design-note" />
+
+The two bands differ by what the **design effect** measures: the variance counting tasks as the unit, divided by the variance counting runs as independent. After three runs of each task it is <V of="loopx.design_effect" fmt="f2" />, so the <V of="loopx.runs" fmt="int" /> runs carry about as much information as that many times fewer independent ones.
+
 The dotted line is the population's true score, <V of="loopx.truth_population" fmt="pct1" />; these 40 tasks happen to be easier (their own true score is <V of="loopx.truth_tasks" fmt="pct1" />). The dashed band covers the population's score; the filled band, by the third round, claims a precision the data do not have. Set the within-task correlation $\rho$ to 0 and the two bands agree more closely, because then the only thing tying runs together is task difficulty; set it to 0.9 and extra runs add almost nothing.
 
 </Layer>
@@ -91,7 +95,7 @@ const se = t > 1 ? Math.sqrt((t / (t - 1)) * acc) / n : naive;
   of="loopx.design_effect"
   fmt="f2"
   q="What is the design effect after three runs of each task: the task-unit variance over the independent-runs variance?"
-  href="#ev-design-effect"
+  href="#ev-design-note"
   more="The design effect"
 >
   The 120 runs carry about as much information as that many times fewer

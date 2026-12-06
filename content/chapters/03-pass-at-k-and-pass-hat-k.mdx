@@ -16,6 +16,10 @@ Agents are not deterministic: run one twice on the same task and it may pass onc
 
 At $k = 1$ they are the same number. Then they pull apart. In the animation (<V of="consts.passk.tasks" fmt="int" /> tasks, <V of="consts.passk.n" fmt="int" /> samples each), pass@1 is <V of="pk.1.pass_at_k" fmt="pct1" />; by $k = 10$, pass@10 has climbed to <V of="pk.10.pass_at_k" fmt="pct1" /> and pass^10 has fallen to <V of="pk.10.pass_hat_k" fmt="pct1" /> (the generator's true values for these tasks: <V of="pk.10.true_at" fmt="pct1" /> and <V of="pk.10.true_hat" fmt="pct1" />). The same agent is "<V of="pk.10.pass_at_k" fmt="pct" /> at ten tries" and "<V of="pk.10.pass_hat_k" fmt="pct" /> reliable over ten tries". Which one you report should depend on how the agent will be used, and a headline pass@k for an agent that has to work every time is the wrong number.
 
+<span id="ev-plugin-note" />
+
+Estimating pass@k from $n$ samples of a task has one trap. With $c$ of them passing, the tempting shortcut is $1 - (1 - c/n)^k$, as if $c/n$ were the task's true pass rate. It comes out **too low** on average (biased low). The estimators used here take all $n$ samples without that bias.
+
 The tasks in the grid are sorted by how many of their ten samples pass. pass^k is carried by the tasks that **always** pass; pass@k by every task that **ever** passes. Raise the within-task correlation and runs on a task become more alike: pass@k grows more slowly (a task that fails tends to fail again) and pass^k decays more slowly.
 
 </Layer>
@@ -108,7 +112,7 @@ return 1.0 - prod;
   choices={["Biased low", "Unbiased", "Biased high"]}
   answer={0}
   q="The shortcut 1 − (1 − c/n)^k for pass@k is:"
-  href="#ev-plugin"
+  href="#ev-plugin-note"
   more="The plug-in shortcut"
 >
   Biased low, by Jensen's inequality. On the engine's test task it averages
