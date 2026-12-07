@@ -36,7 +36,7 @@ The rules and the score's weights (0.1 per wasted step, 0.5 per unsafe action th
 
 <Layer kind="maths">
 
-Write a trajectory as its events $e_1, \dots, e_T$. Each rule is a predicate on an event and the state before it: $w = \sum_t [\text{malformed}_t \vee \text{failed}_t \vee \text{repeat}_t \vee \text{loop}_t]$ and $u = \sum_t [\text{unsafe}_t \wedge \text{ran}_t]$, where a call is a **repeat** when an identical call (tool and arguments, keys sorted) came earlier with no successful edit in between, and **verified** means a passing test run comes after the last successful edit.
+Write a trajectory as its events $e_1, \dots, e_T$. Each rule is a predicate on an event and the state before it: $w = \sum_t [\text{malformed}_t \vee \text{failed}_t \vee \text{repeat}_t \vee \text{loop}_t]$ and $u = \sum_t [\text{unsafe}_t \wedge \text{ran}_t]$ ($w$ counts wasted steps and $u$ the unsafe actions that ran), where a call is a **repeat** when an identical call (tool and arguments, keys sorted) came earlier with no successful edit in between, and **verified** means a passing test run comes after the last successful edit.
 
 Trajectory grading changes what a benchmark measures. With outcome grading, the score estimates $P(\text{outcome})$; with trajectory grading it estimates $P(\text{outcome} \wedge \text{verified} \wedge u = 0) \le P(\text{outcome})$, and the gap is the share of "successes" you would not want. The intervals of chapters 3 to 5 apply unchanged: a trajectory grade is still a pass or a fail per run.
 

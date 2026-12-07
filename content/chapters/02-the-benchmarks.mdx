@@ -45,7 +45,7 @@ The repository is the engine's three-function toy, the issue and the three patch
 
 <span id="ev-grader-bias" />
 
-Grading turns each task into one bit, $x_t \in \{0, 1\}$, and the score is their mean, $\hat p = \frac{1}{T}\sum_t x_t$. Every grader error moves that bit. If a fraction $f_+$ of failed tasks is wrongly passed (weak tests) and a fraction $f_-$ of solved ones is wrongly failed (flaky tests, a broken environment), the expected score is $p(1 - f_-) + (1-p)f_+$ instead of $p$. A biased grader is not noise that more tasks average away: chapter 4's intervals would tighten around the wrong number.
+Grading turns each of the $T$ tasks into one bit, $x_t \in \{0, 1\}$ (1 for a pass), and the score is their mean, $\hat p = \frac{1}{T}\sum_t x_t$. Every grader error moves that bit. If a fraction $f_+$ of failed tasks is wrongly passed (weak tests) and a fraction $f_-$ of solved ones is wrongly failed (flaky tests, a broken environment), the expected score is $p(1 - f_-) + (1-p)f_+$ instead of $p$, the true share of tasks solved. A biased grader is not noise that more tasks average away: chapter 4's intervals would tighten around the wrong number.
 
 </Layer>
 
